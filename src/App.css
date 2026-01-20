@@ -1,0 +1,230 @@
+/* App Layout */
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--color-bg);
+}
+
+.mobile-header {
+  display: none;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background-color: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+  gap: 1rem;
+}
+
+.mobile-header h1 {
+  font-size: 1.25rem;
+  margin: 0;
+}
+
+.menu-toggle {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 0.5rem;
+}
+
+.app-layout {
+  display: grid;
+  grid-template-columns: 280px 1fr 320px;
+  gap: 1.5rem;
+  flex: 1;
+  padding: 2rem;
+  max-width: 1600px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.sidebar {
+  background-color: var(--color-bg);
+  border-radius: var(--border-radius);
+  border: 1px solid var(--color-border);
+  padding: 1.5rem;
+  height: fit-content;
+  position: sticky;
+  top: 2rem;
+  box-shadow: 0 2px 8px var(--color-shadow);
+}
+
+.main-content {
+  background-color: var(--color-bg);
+  border-radius: var(--border-radius);
+  border: 1px solid var(--color-border);
+  padding: 2rem;
+  box-shadow: 0 2px 8px var(--color-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.content-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.header-left h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.add-todo-btn {
+  padding: 0.75rem 1.5rem;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  color: white;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: var(--transition);
+  white-space: nowrap;
+}
+
+.add-todo-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(168, 213, 226, 0.3);
+}
+
+.add-todo-btn:active {
+  transform: translateY(0);
+}
+
+.dashboard-section {
+  background-color: var(--color-bg);
+  border-radius: var(--border-radius);
+  border: 1px solid var(--color-border);
+  padding: 1.5rem;
+  height: fit-content;
+  position: sticky;
+  top: 2rem;
+  box-shadow: 0 2px 8px var(--color-shadow);
+}
+
+/* 모바일 오버레이 */
+.mobile-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.3);
+  z-index: 99;
+}
+
+/* 태블릿 반응형 (1024px 이하) */
+@media (max-width: 1200px) {
+  .app-layout {
+    grid-template-columns: 250px 1fr;
+    gap: 1rem;
+    padding: 1rem;
+  }
+
+  .dashboard-section {
+    display: none;
+  }
+}
+
+@media (max-width: 1024px) {
+  .app-layout {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding: 1rem;
+  }
+
+  .sidebar {
+    display: none;
+    position: fixed;
+    left: 0;
+    top: 60px;
+    width: 280px;
+    height: auto;
+    max-height: 80vh;
+    z-index: 100;
+    border-radius: 0;
+    border: none;
+    border-right: 1px solid var(--color-border);
+  }
+
+  .sidebar.open {
+    display: block;
+  }
+
+  .mobile-header {
+    display: flex;
+  }
+
+  .mobile-overlay.open {
+    display: block;
+  }
+
+  .main-content {
+    padding: 1.5rem;
+  }
+
+  .content-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .add-todo-btn {
+    width: 100%;
+  }
+}
+
+/* 모바일 반응형 (768px 이하) */
+@media (max-width: 768px) {
+  .app-layout {
+    gap: 0;
+    padding: 0;
+  }
+
+  .main-content {
+    border-radius: 0;
+    border: none;
+    padding: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .sidebar {
+    width: 100%;
+  }
+
+  .add-todo-btn {
+    font-size: 0.9rem;
+    padding: 0.6rem 1rem;
+  }
+}
+
+/* 작은 모바일 (480px 이하) */
+@media (max-width: 480px) {
+  .app-layout {
+    gap: 0;
+    padding: 0;
+  }
+
+  .mobile-header h1 {
+    font-size: 1rem;
+  }
+
+  .content-header {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .add-todo-btn {
+    font-size: 0.85rem;
+    padding: 0.5rem 1rem;
+  }
+
+  .main-content {
+    padding: 1rem 0.75rem;
+    margin-bottom: 1rem;
+  }
+}
